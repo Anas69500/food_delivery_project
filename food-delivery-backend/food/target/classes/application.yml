@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/food}
+    username: ${DB_USER:food}
+    password: ${DB_PASSWORD:food}
+  sql.init.mode: always
+  data.redis.url: ${REDIS_URL:redis://localhost:6379}
+  threads.virtual.enabled: true
+  task.scheduling.pool.size: 4
+springdoc:
+  swagger-ui.path: /docs
+app:
+  jwt-secret: ${JWT_SECRET}
+  webhook-secret: ${WEBHOOK_SECRET}
+  eval.enabled: ${EVAL_ENABLED:false}
+  admin-email: ${ADMIN_EMAIL:}
+  admin-password: ${ADMIN_PASSWORD:}
+  dispatch-radius-km: ${DISPATCH_RADIUS_KM:5}
+  offer-seconds: 30
+  anthropic-key: ${ANTHROPIC_API_KEY:}
+  anthropic-model: ${ANTHROPIC_MODEL:claude-sonnet-5-6}
